@@ -291,6 +291,18 @@ button { font-family: var(--font); cursor: pointer; touch-action: manipulation; 
   font-style: normal;
   font-weight: 800;
 }
+.song small {                                   /* recommended tag, above the title */
+  position: absolute;
+  top: 6px;
+  left: 94px;
+  padding: 1px 7px 2px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: .625rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
 .song em {                                      /* play button with snow on top */
   position: relative;
   grid-area: 1 / 3 / 3 / 4;
@@ -315,6 +327,13 @@ button { font-family: var(--font); cursor: pointer; touch-action: manipulation; 
     linear-gradient(#fff 5px, transparent 5px);
   border-radius: 6px 6px 0 0;
 }
+
+/* Rows with that tag grow when a long title needs two lines. */
+.song:has(small) { height: auto; min-height: 78px; padding: 25px 12px 8px 0; }
+.song:has(small) .cover { grid-area: auto; position: absolute; top: 0; left: 0; height: 100%; }
+.song:has(small) :is(b, span) { grid-column: 2; min-width: 0; }
+.song:has(small) span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.song:has(small) em { margin-top: 0; }
 
 /* Removes a song you added. The button is large, but only its circle shows. */
 .songs li { position: relative; }
