@@ -1164,7 +1164,7 @@ function showSongs(listId, songs) {
       <button type="button" class="song" style="--ribbon: ${DIFFICULTIES[song.level]?.color ?? '#d9b8ff'}">
         <svg class="cover" viewBox="-30 -30 60 60" aria-hidden="true"><path d="${snowflake(SONGS.indexOf(song))}"/></svg>
         <b></b>
-        <span>${best ? 'Best ' + formatted(best) : song.credit}</span>
+        <span>${song.credit}${best ? `<strong>Best ${formatted(best)}</strong>` : ''}</span>
         <i>${song.level ? `${song.level} · ₹${DIFFICULTIES[song.level].prizes[3]}` : 'Your song'}</i>
         ${RECOMMENDED.includes(song.id) ? '<small>Recommended</small>' : ''}
         <em>Play</em>
@@ -1620,9 +1620,8 @@ function paintBackdrop(p, theme) {
   p.textAlign = 'center';
   p.fillStyle = theme.word;
   p.globalAlpha = 0.8;
-  p.font = `900 ${width * 0.43}px ${FONT}`;
-  p.fillText('HO!', -width * 0.06, 0);
-  p.fillText('HO!', width * 0.07, width * 0.37);
+  p.font = `900 ${width * 0.29}px ${FONT}`;
+  for (const line of [0, 1, 2]) p.fillText('HO!', width * (line - 1) * 0.05, width * (line * 0.26 - 0.05));
   p.restore();
 
   p.globalAlpha = 0.5;                               // far mountains with snowy tops
