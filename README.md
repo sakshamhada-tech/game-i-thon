@@ -79,28 +79,34 @@ The discount codes are for demonstration only. They are made up in the browser a
 
 ## Songs
 
+The first ten are tagged **Recommended** and sit at the top of the list in the game.
+
 | Song | By | Difficulty |
 |---|---|---|
-| APT. | ROSÉ & Bruno Mars | Hard |
+| Snowman | Sia | Easy |
 | The End of the World | Sienna Spiro | Easy |
+| Beggin' | Måneskin | Hard |
+| APT. | ROSÉ & Bruno Mars | Hard |
+| Lovesong | Adele | Easy |
+| Come and Get Your Love | Redbone | Medium |
+| Baarishein | Anuv Jain | Easy |
+| Zara Zara Behekta Hai | Omkar Singh ft. Aditya Bhardwaj | Easy |
+| Jingle Bells | James Pierpont, 1857 | Easy |
+| Sunflower | Post Malone & Swae Lee | Easy |
 | Waka Waka | Shakira | Medium |
 | Attention | Charlie Puth | Medium |
-| Sunflower | Post Malone & Swae Lee | Easy |
 | Godzilla | Eminem ft. Juice WRLD | Hard |
 | Popular | The Weeknd, Madonna & Playboi Carti | Medium |
-| Snowman | Sia | Easy |
 | Bye Bye Bye | *NSYNC | Hard |
 | Sweater Weather | The Neighbourhood | Medium |
 | I Wanna Be Yours | Arctic Monkeys | Easy |
 | Astronaut In The Ocean | Masked Wolf | Hard |
 | The Real Slim Shady | Eminem | Medium |
 | Love Nwantiti | CKay | Easy |
-| Beggin' | Måneskin | Hard |
 | Ride It | Jay Sean | Medium |
 | Kangna Tera Ni | Abeer Arora | Easy |
 | Harleys In Hawaii | Katy Perry | Medium |
 | Six Days | Tokyo Drift | Easy |
-| Come and Get Your Love | Redbone | Medium |
 | Jalebi Baby | Tesher | Medium |
 | Zeher | Praagya Nandiwal | Medium |
 | Ek Raat | Vilen | Easy |
@@ -111,25 +117,21 @@ The discount codes are for demonstration only. They are made up in the browser a
 | No Lie | Sean Paul ft. Dua Lipa | Hard |
 | Die For You (Remix) | The Weeknd & Ariana Grande | Medium |
 | Sahiba | Aditya Rikhari | Easy |
-| Baarishein | Anuv Jain | Easy |
 | Bekhayali | Arijit Singh | Medium |
 | Reflections | The Neighbourhood | Medium |
 | Wine Pon You | Doja Cat ft. Konshens | Medium |
 | Baarish | Ash King & Shashaa Tirupati | Easy |
-| Zara Zara Behekta Hai | Omkar Singh ft. Aditya Bhardwaj | Easy |
 | Diet Mountain Dew | Lana Del Rey | Medium |
 | double take | dhruv | Easy |
 | Paaro | Aditya Rikhari | Easy |
 | Pal Pal | Afusic | Medium |
 | Rakhlo Tum Chupake | Arpit Bala | Easy |
 | Co2 | Prateek Kuhad | Easy |
-| Lovesong | Adele | Easy |
 | Chidiya | Vilen | Easy |
 | Snowball Stomp | Snowberry original | Medium |
 | Golden Mittens | Snowberry original | Easy |
 | Last Light of December | Snowberry original | Easy |
 | Silent Night | Franz Gruber, 1818 | Easy |
-| Jingle Bells | James Pierpont, 1857 | Easy |
 | We Wish You a Merry Christmas | Traditional English | Medium |
 | Deck the Halls | Traditional Welsh | Medium |
 | Carol of the Bells | Mykola Leontovych, 1916 | Hard |
