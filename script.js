@@ -263,6 +263,14 @@ const SONGS = [
   },
 ];
 
+// These songs come first in the list, in this order, with a "Recommended" tag.
+const RECOMMENDED = [
+  'snowman', 'end', 'beggin', 'apt', 'lovesong',
+  'come-and-get-your-love', 'baarishein', 'zara-zara', 'jingle', 'sunflower',
+];
+const listPlace = song => RECOMMENDED.includes(song.id) ? RECOMMENDED.indexOf(song.id) : RECOMMENDED.length;
+SONGS.sort((a, b) => listPlace(a) - listPlace(b));      // the other songs keep their order
+
 // First note is the left-hand bass, the rest are the chord.
 const CHORDS = {
   C:  ['C3', 'E4', 'G4'],
@@ -1158,6 +1166,7 @@ function showSongs(listId, songs) {
         <b></b>
         <span>${best ? 'Best ' + formatted(best) : song.credit}</span>
         <i>${song.level ? `${song.level} · ₹${DIFFICULTIES[song.level].prizes[3]}` : 'Your song'}</i>
+        ${RECOMMENDED.includes(song.id) ? '<small>Recommended</small>' : ''}
         <em>Play</em>
       </button>`;
     item.querySelector('b').textContent = song.title;       // may be a file name, so never as HTML
