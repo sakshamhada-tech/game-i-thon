@@ -1,21 +1,48 @@
-# Candy Keys by Snowberry
+```text
+                        .--._    _.--~~/
+                         \   '. /     /
+                          '-._ | _.-'
+                       _.-~~~~~~~-._
+                    .-'             '-.
+                   /        \|/        \
+                  /     \    |    /     \ .-~~-.
+                 |     --'-._|_.-'--     |      '.
+                 |     --.-'`|`'-.--     |        |
+                  \     /    |    \     /|       /
+                   \        /|\        /.'     .'
+                    '-._           _.-' '-..-~'
+                        '--.....--'
 
-A Christmas rhythm game for the browser, in plain HTML, CSS and JavaScript. This is the full version with 44 recorded songs.
+                               _
+                              | |
+   ___  _ __    ___ __      __| |__    ___  _ __  _ __  _   _
+  / __|| '_ \  / _ \\ \ /\ / /| '_ \  / _ \| '__|| '__|| | | |
+  \__ \| | | || (_) |\ V  V / | |_) ||  __/| |   | |   | |_| |
+  |___/|_| |_| \___/  \_/\_/  |_.__/  \___||_|   |_|    \__, |
+                                                        |___/
 
-**For private use only.** The recordings belong to their artists, so don't upload or share this folder.
-
-## Run it
-
-Songs only load through a small local server, not by double-clicking `index.html`.
-
-- **VS Code:** open this folder, install the "Live Server" extension, right-click `index.html` and choose "Open with Live Server".
-- **Any other IDE:** open a terminal in this folder and run the command below (on Windows, use `python`), then open http://localhost:8000.
-
-```bash
-python3 -m http.server 8000
+                  tap the beat, win the crown
 ```
 
-To play on your phone, keep that command running, connect the phone to the same Wi-Fi and open `http://<your computer's IP address>:8000`. Headphones are recommended.
+# Candy Keys 🎹🎄
+
+**Play it now: [candykeys.vercel.app](https://candykeys.vercel.app)**
+
+A mobile-first Christmas rhythm game for the browser, made as a brand campaign game for Snowberry. Tap the falling tiles on the beat, help Santa's sleigh across the sky, and unlock bigger discounts the further you get.
+
+<p align="center">
+  <img src="images/home.jpg" width="31%" alt="Home screen with the list of songs, an elf, a reindeer and a Christmas tree">
+  <img src="images/play.jpg" width="31%" alt="A song being played, with tiles falling to the line of light and a ₹75 discount just unlocked">
+  <img src="images/result.jpg" width="31%" alt="Results screen after finishing all three rounds">
+</p>
+
+Built with plain HTML, CSS and JavaScript. There are no libraries or build steps, and the characters are drawn in code.
+
+## Play
+
+Go to **[candykeys.vercel.app](https://candykeys.vercel.app)**. There is nothing to download or install.
+
+The game is made for mobile first, so for the best experience **play it on your phone with headphones on**. It also works in a browser on a computer.
 
 ## How to play
 
@@ -52,66 +79,9 @@ A full game is the same song three times: at normal speed, at 1.25x and at 1.5x.
 
 The discount codes are for demonstration only. They are made up in the browser and are not connected to a shop.
 
-## Files
-
-| File | What it does |
-|---|---|
-| `index.html` | The page, its screens and buttons |
-| `style.css` | How the screens and buttons look |
-| `script.js` | The songs, tiles, sound, rules and drawing |
-| `songs/` | The 44 recordings |
-| `CODE-GUIDE.md` | How the code works, and what to change |
-
 ## Songs
 
-| Song | By | Difficulty |
-|---|---|---|
-| APT. | ROSÉ & Bruno Mars | Hard |
-| The End of the World | Sienna Spiro | Easy |
-| Waka Waka | Shakira | Medium |
-| Attention | Charlie Puth | Medium |
-| Sunflower | Post Malone & Swae Lee | Easy |
-| Godzilla | Eminem ft. Juice WRLD | Hard |
-| Popular | The Weeknd, Madonna & Playboi Carti | Medium |
-| Snowman | Sia | Easy |
-| Bye Bye Bye | *NSYNC | Hard |
-| Sweater Weather | The Neighbourhood | Medium |
-| I Wanna Be Yours | Arctic Monkeys | Easy |
-| Astronaut In The Ocean | Masked Wolf | Hard |
-| The Real Slim Shady | Eminem | Medium |
-| Love Nwantiti | CKay | Easy |
-| Beggin' | Måneskin | Hard |
-| Ride It | Jay Sean | Medium |
-| Kangna Tera Ni | Abeer Arora | Easy |
-| Harleys In Hawaii | Katy Perry | Medium |
-| Six Days | Tokyo Drift | Easy |
-| Come and Get Your Love | Redbone | Medium |
-| Jalebi Baby | Tesher | Medium |
-| Zeher | Praagya Nandiwal | Medium |
-| Ek Raat | Vilen | Easy |
-| Hip-Hop Dubplate | General Levy & Little Lion Sound | Hard |
-| Badtameez Dil | Benny Dayal & Shefali Alvares | Hard |
-| Starboy | The Weeknd ft. Daft Punk | Medium |
-| Señorita | Shawn Mendes & Camila Cabello | Medium |
-| No Lie | Sean Paul ft. Dua Lipa | Hard |
-| Die For You (Remix) | The Weeknd & Ariana Grande | Medium |
-| Sahiba | Aditya Rikhari | Easy |
-| Baarishein | Anuv Jain | Easy |
-| Bekhayali | Arijit Singh | Medium |
-| Reflections | The Neighbourhood | Medium |
-| Wine Pon You | Doja Cat ft. Konshens | Medium |
-| Baarish | Ash King & Shashaa Tirupati | Easy |
-| Zara Zara Behekta Hai | Omkar Singh ft. Aditya Bhardwaj | Easy |
-| Diet Mountain Dew | Lana Del Rey | Medium |
-| double take | dhruv | Easy |
-| Paaro | Aditya Rikhari | Easy |
-| Pal Pal | Afusic | Medium |
-| Rakhlo Tum Chupake | Arpit Bala | Easy |
-| Co2 | Prateek Kuhad | Easy |
-| Lovesong | Adele | Easy |
-| Chidiya | Vilen | Easy |
-
-These eight are played by code and need no files:
+The game at [candykeys.vercel.app](https://candykeys.vercel.app) has 52 songs: 44 recordings, which belong to their artists, and these eight, which are played by code.
 
 | Song | By | Difficulty |
 |---|---|---|
@@ -123,3 +93,35 @@ These eight are played by code and need no files:
 | We Wish You a Merry Christmas | Traditional English | Medium |
 | Deck the Halls | Traditional Welsh | Medium |
 | Carol of the Bells | Mykola Leontovych, 1916 | Hard |
+
+### Add your own songs
+
+Choose **Add your own songs** on the home screen and pick an audio file. The game finds the beat and makes the tiles for you. Your files stay in your browser and are never uploaded.
+
+## How it works
+
+- **Tiles:** every note becomes a tile. Its position depends only on how far the song has moved, so its bottom edge meets the line exactly on the beat.
+- **Sound:** the Web Audio API plays the music on its own clock, so a slow frame can't put it out of time. The music never depends on the player.
+- **Your own songs:** the game looks for sudden rises in the sound, works out the tempo from them, and places tiles on the beats. Faster rounds keep the original pitch.
+- **Graphics:** everything is drawn on a canvas. Tiles and scenery are painted once behind the loading screen, then reused to keep play smooth.
+- **Accessibility:** the game reduces its motion for players who ask their device for that.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | The page, its screens and buttons |
+| `style.css` | How the screens and buttons look |
+| `script.js` | The songs, sound, rules and drawing |
+| `images/` | The screenshots on this page. The game doesn't use them |
+
+`script.js` is split into 12 numbered sections, listed at the top of the file. The settings come first, so lives, speeds and prizes are easy to change.
+
+## Team Galvatron
+
+| Role | Name |
+|---|---|
+| Team Leader | Saksham Hada |
+| Team Member | Shriyam Gupta |
+| Team Member | Ansh Raj |
+| Team Member | Sumit Kumar |
