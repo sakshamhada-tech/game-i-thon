@@ -1,0 +1,443 @@
+/* Candy Keys by Snowberry
+   1. Colours and base   2. Screens and buttons   3. Title   4. Song list
+   5. Game header        6. Results               7. Short screens, reduced motion */
+
+/* ---------- 1. Colours and base ---------- */
+:root {
+  --ink: #3b1524;
+  --cream: #fff6e9;
+  --candy: #e02746;
+  --candy-dark: #97102a;
+  --gold: #ffd73b;
+  --plum: #6d3f80;
+  --font: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #1c0d2b;
+  color: var(--cream);
+  font: 500 1rem/1.3 var(--font);
+}
+
+/* On wide screens the game stays phone-shaped in the middle. */
+#game {
+  position: fixed;
+  inset: 0;
+  width: min(100%, 68vh);
+  min-width: min(100%, 340px);
+  margin: 0 auto;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 2. Screens and buttons ----------
+   #game[data-screen] decides which screen is visible. */
+.screen {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 14px) 0 0;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;        /* a screen that is fading out must not block taps */
+  transition: opacity .2s, visibility .2s;
+}
+[data-screen="title"]  .title-screen,
+[data-screen="paused"] .pause-screen,
+[data-screen="resuming"] .resume-screen,
+[data-screen="transition"] .transition-screen,
+[data-screen="loading"] .loading-screen,
+[data-screen="tip"] .tip-screen,
+[data-screen="result"] .result-screen { visibility: visible; opacity: 1; pointer-events: auto; }
+
+.pause-screen {
+  justify-content: center;
+  padding: 24px;
+  background: rgb(40 5 40 / .45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.menu {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 270px);
+  padding: 24px 22px 22px;
+  border: 2px solid rgb(255 255 255 / .25);
+  border-radius: 28px;
+  background: rgb(59 14 52 / .82);
+}
+.menu h2 { font-size: 2rem; font-weight: 900; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  border: 0;
+  border-radius: 27px;
+  background: rgb(255 255 255 / .16);
+  color: var(--cream);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.sound-text { min-width: 5.2em; text-align: left; }
+
+/* 3, 2, 1 after Resume. The game is visible, so the player can get ready. */
+.resume-screen { justify-content: center; padding: 0; background: rgb(40 5 40 / .3); }
+#resume-count {
+  font-size: 11rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 6px 0 var(--candy), 0 10px 34px rgb(40 5 40 / .7);
+}
+#resume-count.pop { animation: count 1s ease-out both; }
+@keyframes count {
+  from { opacity: 0; transform: scale(1.7); }
+  22%, 75% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(.8); }
+}
+
+/* The phone and headphones tip. */
+.tip-screen {
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 32px;
+  background:
+    radial-gradient(circle at 50% 36%, rgb(255 140 190 / .45), transparent 46%),
+    linear-gradient(165deg, #14105a 0%, #5b1f9c 38%, #c22f7e 72%, #ff8a5c 100%);
+  cursor: pointer;
+}
+.tip-art { width: 200px; margin-bottom: 22px; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 10px 18px rgb(20 5 60 / .45)); }
+.tip-art .phones { stroke: #1a1033; }
+.tip-art .cup { fill: #2b1c50; stroke: #1a1033; }
+.tip-art .phone { fill: #1a1033; stroke: #0f0922; }
+.tip-art .detail { stroke: #5a4a8a; stroke-width: 4; }
+.tip-art .note { stroke: #ffd9ea; }
+.tip-art .dot { fill: #ffd9ea; }
+.tip-screen h2 { max-width: 17rem; font-size: 1.9rem; font-weight: 900; line-height: 1.15; text-wrap: balance; text-shadow: 0 2px 10px rgb(40 5 70 / .5); }
+.tip-screen p { max-width: 18rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; text-wrap: balance; text-shadow: 0 1px 6px rgb(40 5 70 / .6); }
+.tip-screen .button { margin-top: 26px; }
+
+/* Loading. It hides the stage completely while that is being painted. */
+.loading-screen { justify-content: center; gap: 10px; padding: 24px; background: linear-gradient(#a3123f, #5b0f4d); }
+.loading-screen h2 { font-size: 2.25rem; font-weight: 900; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+.load-credit { font-weight: 600; }
+.load-tree { width: 132px; margin-bottom: 10px; }
+.load-tree .pine { fill: #1f9d6b; }
+.load-tree .trunk { fill: #6b3a1e; }
+.load-tree .top { fill: var(--gold); }
+.load-tree circle { fill: var(--gold); animation: bulb 1.2s infinite alternate; }
+.load-tree circle:nth-child(even) { fill: #ff8fb3; animation-delay: -.6s; }
+.load-tree circle:nth-child(3n) { fill: #8fe3ff; animation-delay: -.3s; }
+@keyframes bulb { from { opacity: .35; } }
+.loading.candy { height: 16px; margin-top: 18px; border-radius: 8px; }
+.loading.candy i { background: repeating-linear-gradient(115deg, #fff 0 14px, #ff4d6d 14px 28px); }
+.load-line { min-height: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.loading-screen .button, .loading-screen .chip { margin-top: 14px; }
+
+/* Between rounds. The bar with Santa stays visible above it. */
+.transition-screen {
+  justify-content: center;
+  gap: 12px;
+  padding: 84px 24px 24px;
+  background: linear-gradient(transparent, rgb(74 34 160 / .88) 90px, rgb(40 12 90 / .94));
+}
+.transition-screen.final { background: linear-gradient(transparent, rgb(170 16 48 / .9) 90px, rgb(60 4 24 / .95)); }
+.transition-screen h2 { font-size: 3.25rem; font-weight: 900; line-height: 1; text-wrap: balance; }
+.next-won { padding: 6px 18px; border-radius: 20px; background: var(--gold); color: var(--ink); font-weight: 800; }
+.next-text { max-width: 19rem; font-size: 1.125rem; font-weight: 600; text-wrap: balance; }
+.countdown { font-size: 6rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold); }
+.crown { display: none; width: 88px; fill: var(--gold); }
+.final .crown { display: block; }
+.loading { width: min(100%, 260px); height: 10px; overflow: hidden; border-radius: 5px; background: rgb(255 255 255 / .25); }
+.loading i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+
+button { font-family: var(--font); cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+.button {
+  min-height: 58px;
+  padding: 0 40px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--candy);
+  box-shadow: 0 6px 0 var(--candy-dark);
+  color: var(--cream);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: rgb(59 21 36 / .75);
+  color: var(--cream);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+/* ---------- 3. Title ---------- */
+.title-top { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 16px; }
+
+.logo { width: 172px; filter: drop-shadow(0 2px 5px rgb(50 10 50 / .45)); }
+
+/* Round icon buttons: sound on the title, pause in the game. */
+.round {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(59 21 36 / .75);
+}
+.round svg, .menu-item svg { width: 28px; fill: none; stroke: var(--cream); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#pause path { stroke-width: 5; }
+
+/* A cross is drawn over the speaker when sound is off. */
+.sound .speaker { fill: var(--cream); }
+.sound .cross { stroke: #ff6b81; stroke-width: 3.4; stroke-dasharray: 33; stroke-dashoffset: 33; opacity: 0; transition: stroke-dashoffset .2s; }
+.sound .waves { transition: opacity .2s; }
+.sound[aria-pressed="true"] .waves { opacity: 0; }
+.sound[aria-pressed="true"] .cross { stroke-dashoffset: 0; opacity: 1; }
+
+.title-screen h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-shadow: 0 4px 0 var(--candy);
+}
+.title-screen h1 + p { margin-top: 6px; font-weight: 700; text-shadow: 0 1px 5px #2a2a8c; }
+#songs { height: 47%; margin-top: auto; }
+
+.own-song {
+  position: relative;
+  width: 100%;
+  padding: 13px 16px calc(env(safe-area-inset-bottom) + 13px);
+  background: var(--candy);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.own-song input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.own-song:focus-within { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+/* ---------- 4. Song list ---------- */
+.songs {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow-y: auto;
+  background: #4c2a5c;
+  list-style: none;
+  touch-action: pan-y;
+}
+.song {
+  position: relative;
+  display: grid;
+  grid-template: auto auto / 84px 1fr auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  height: 78px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-bottom: 3px solid var(--ribbon);
+  background: linear-gradient(100deg, #7a4a8e, var(--plum));
+  color: var(--cream);
+  text-align: left;
+}
+.song:active { filter: brightness(1.2); }
+
+/* Album cover with a slanted edge */
+.cover {
+  grid-row: 1 / 3;
+  width: 84px;
+  height: 75px;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .5), transparent 60%), var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+.cover path { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.song b { align-self: end; padding-right: 6px; font-size: 1rem; font-weight: 800; line-height: 1.1; }
+.song span { align-self: start; font-size: .8125rem; }
+
+.song i {                                       /* difficulty tag */
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1px 10px 2px 18px;
+  background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%);
+  color: var(--ink);
+  font-size: .6875rem;
+  font-style: normal;
+  font-weight: 800;
+}
+.song em {                                      /* play button with snow on top */
+  position: relative;
+  grid-area: 1 / 3 / 3 / 4;
+  margin-top: 16px;
+  padding: 9px 20px 8px;
+  border-radius: 6px;
+  background: linear-gradient(#ffeccb, #f7cf9d);
+  color: #2b3a6b;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 900;
+}
+.song em::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px auto;
+  height: 12px;
+  background:
+    radial-gradient(circle at 14% 3px, #fff 7px, transparent 7.5px),
+    radial-gradient(circle at 42% 1px, #fff 7px, transparent 7.5px),
+    radial-gradient(circle at 78% 3px, #fff 8px, transparent 8.5px),
+    linear-gradient(#fff 5px, transparent 5px);
+  border-radius: 6px 6px 0 0;
+}
+
+/* Removes a song you added. The button is large, but only its circle shows. */
+.songs li { position: relative; }
+.remove {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: radial-gradient(circle, var(--ink) 12px, transparent 12.5px);
+  color: var(--cream);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+/* ---------- 5. Game header ---------- */
+.play-screen, #board { position: absolute; inset: 0; width: 100%; height: 100%; }
+#board { display: block; touch-action: none; }
+
+/* The header floats over the game and lets taps through. */
+.bar {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 6px) 12px 28px;
+  background: linear-gradient(rgb(50 8 40 / .7), rgb(50 8 40 / .45) 65%, transparent);
+  pointer-events: none;
+}
+.meter { grid-column: 1 / -1; width: 100%; height: 74px; }
+.bar .round { justify-self: start; pointer-events: auto; touch-action: manipulation; }
+[data-screen="title"] .bar { visibility: hidden; }
+
+.score {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 6px rgb(90 10 50 / .5);
+}
+
+.lives { display: flex; gap: 5px; justify-self: end; }
+.lives i {
+  width: 20px;
+  aspect-ratio: 1;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--candy) 0 45deg, var(--cream) 45deg 90deg);
+  box-shadow: 0 0 0 2px var(--ink);
+  transition: transform .25s, opacity .25s;
+}
+.lives i.lost { transform: scale(.55); opacity: .35; }
+
+/* ---------- 6. Results ---------- */
+.result-screen {
+  gap: 5px;
+  background:
+    linear-gradient(125deg, rgb(255 255 255 / .16) 22%, transparent 22.3% 48%, rgb(255 255 255 / .1) 48.3% 70%, transparent 70.3%),
+    linear-gradient(160deg, #f6d23a, #dba520);
+  color: var(--ink);
+}
+.result-song { font-size: 1.125rem; font-weight: 800; }
+
+.stars { display: flex; gap: 8px; }
+.stars i {
+  width: 46px;
+  aspect-ratio: 1;
+  background: #8d7419;
+  clip-path: polygon(50% 0, 65% 32%, 100% 37%, 74% 61%, 81% 97%, 50% 79%, 19% 97%, 26% 61%, 0 37%, 35% 32%);
+}
+.stars i.won { background: linear-gradient(#fffbd0, #fff 45%, #ffe45c); }
+
+.final-score { font-size: 4.5rem; font-weight: 900; line-height: .95; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 3px 0 #a87a10; }
+.best-line { padding: 3px 24px; font-weight: 900; }
+.best-line.new {                                /* a ribbon with notched ends */
+  background: var(--candy);
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  color: #fff;
+}
+.result-screen h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+.next-rank { font-size: .875rem; font-weight: 600; }
+
+.coupon {
+  display: grid;
+  width: calc(100% - 40px);
+  max-width: 330px;
+  margin: 4px 0 10px;
+  padding: 8px;
+  border: 2px dashed #8d6a10;
+  border-radius: 10px;
+}
+.coupon.won { border-color: var(--candy-dark); background: var(--cream); }
+.coupon b { font-size: 1.125rem; font-weight: 900; }
+.coupon span { font-weight: 700; user-select: text; -webkit-user-select: text; }
+
+.result-screen .songs { flex: 1; }
+.buttons { display: grid; grid-template-columns: 1fr 1.8fr 1fr; gap: 8px; width: 100%; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px); }
+.buttons button { min-height: 58px; border: 0; border-radius: 6px; background: #7a5c10; color: #fff; font-size: 1rem; font-weight: 800; }
+.buttons .main { background: var(--candy); font-size: 1.25rem; }
+.buttons button:active { filter: brightness(1.2); }
+
+/* ---------- 7. Short screens, reduced motion ---------- */
+@media (max-height: 640px) {
+  .result-screen { gap: 2px; }
+  .stars i { width: 34px; }
+  .final-score { font-size: 3.25rem; }
+  .title-screen h1 { font-size: 2.6rem; }
+}
+@media (max-height: 460px) {
+  .load-tree { display: none; }
+  .transition-screen { gap: 4px; padding-top: 76px; }
+  .transition-screen h2 { font-size: 2rem; }
+  .countdown { font-size: 2.5rem; }
+  .crown, .next-won { display: none !important; }
+  .screen { padding-top: 6px; }
+  .result-screen .songs, .result-song, .next-rank { display: none; }
+  .coupon { margin-bottom: auto; }
+  .title-screen h1 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen, .lives i { transition: none; }
+  .load-tree circle { animation: none; }
+}

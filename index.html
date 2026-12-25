@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c0d2b">
+  <meta name="description" content="Candy Keys: tap the falling tiles and play Christmas songs. By Snowberry.">
+  <title>Candy Keys by Snowberry</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'%3E%3Crect width='300' height='300' rx='66' fill='%2315403A'/%3E%3Cg transform='translate(57 54) scale(.95)'%3E%3Cmask id='db' maskUnits='userSpaceOnUse' x='0' y='0' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23fff'/%3E%3Ccircle cx='78' cy='130' r='66' fill='%23000'/%3E%3C/mask%3E%3Cmask id='df' maskUnits='userSpaceOnUse' x='0' y='0' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23fff'/%3E%3Cpath d='M78.0 130.0L78.0 92.0M78.0 108.7L67.2 100.3M78.0 108.7L88.8 100.3M78.0 130.0L110.9 111.0M96.4 119.4L98.3 105.8M96.4 119.4L109.1 124.5M78.0 130.0L110.9 149.0M96.4 140.6L109.1 135.5M96.4 140.6L98.3 154.2M78.0 130.0L78.0 168.0M78.0 151.3L88.8 159.7M78.0 151.3L67.2 159.7M78.0 130.0L45.1 149.0M59.6 140.6L57.7 154.2M59.6 140.6L46.9 135.5M78.0 130.0L45.1 111.0M59.6 119.4L46.9 124.5M59.6 119.4L57.7 105.8' stroke-width='7' fill='none' stroke='%23000' stroke-linecap='round'/%3E%3C/mask%3E%3Cg fill='%23F6FAF8'%3E%3Ccircle cx='78' cy='130' r='58' mask='url(%23df)'/%3E%3Ccircle cx='153' cy='146' r='34' mask='url(%23db)'/%3E%3C/g%3E%3Cpath d='M104 62C98 32 116 10 156 8C160 44 140 66 104 62Z' fill='%23E58C9B'/%3E%3Cpath d='M94 60C70 62 52 48 50 22C78 18 96 34 94 60Z' fill='%23F6FAF8'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="game" data-screen="title">
+
+    <!-- The stage fills this canvas on every screen. The header shows while playing. -->
+    <section class="play-screen" aria-label="Game">
+      <header class="bar">
+        <!-- The one progress bar: Santa rides past the discounts -->
+        <canvas id="meter" class="meter" role="img"></canvas>
+        <button id="pause" class="round" type="button" aria-label="Pause">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="speaker" d="M11 9V23M21 9V23"/></svg>
+        </button>
+        <output id="score" class="score">0</output>
+        <div id="lives" class="lives" role="img" aria-label="3 lives left"><i></i><i></i><i></i></div>
+      </header>
+      <canvas id="board" aria-label="Four lanes of falling tiles in front of a dancing elf and reindeer"></canvas>
+    </section>
+
+    <!-- Title: choose a song -->
+    <section class="screen title-screen" aria-labelledby="game-title">
+      <div class="title-top">
+        <!-- Snowberry logo: a berry with a snowflake, and hand-drawn letters, no font needed -->
+        <svg class="logo" viewBox="50 40 1300 250" role="img" aria-label="Snowberry">
+            <g transform="translate(40 45) scale(1.15)">
+            <mask id="berry-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/>
+            <circle cx="78" cy="130" r="66" fill="#000"/></mask>
+            <mask id="snowflake" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/>
+            <path d="M78.0 130.0L78.0 92.0M78.0 108.7L67.2 100.3M78.0 108.7L88.8 100.3M78.0 130.0L110.9 111.0M96.4 119.4L98.3 105.8M96.4 119.4L109.1 124.5M78.0 130.0L110.9 149.0M96.4 140.6L109.1 135.5M96.4 140.6L98.3 154.2M78.0 130.0L78.0 168.0M78.0 151.3L88.8 159.7M78.0 151.3L67.2 159.7M78.0 130.0L45.1 149.0M59.6 140.6L57.7 154.2M59.6 140.6L46.9 135.5M78.0 130.0L45.1 111.0M59.6 119.4L46.9 124.5M59.6 119.4L57.7 105.8" stroke-width="7" fill="none" stroke="#000" stroke-linecap="round"/></mask>
+            <g fill="#F6FAF8">
+            <circle cx="78" cy="130" r="58" mask="url(#snowflake)"/>
+            <circle cx="153" cy="146" r="34" mask="url(#berry-gap)"/></g>
+            <path d="M104 62C98 32 116 10 156 8C160 44 140 66 104 62Z" fill="#E58C9B"/>
+            <path d="M94 60C70 62 52 48 50 22C78 18 96 34 94 60Z" fill="#F6FAF8"/></g>
+            <g transform="translate(312 86)">
+            <g fill="none" stroke="#F6FAF8" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+            <path transform="translate(0 0)" d="M58 66C50 55 38 50 28 50C13 50 4 59 4 72C4 104 62 88 62 124C62 140 48 150 32 150C18 150 6 143 0 132"/>
+            <path transform="translate(102 0)" d="M0 50V150M0 90A40 40 0 0 1 80 90V150"/>
+            <path transform="translate(224 0)" d="M50 50A50 50 0 1 1 49.9 50Z"/>
+            <path transform="translate(358 0)" d="M0 50L32 150L64 58L96 150L128 50"/>
+            <path transform="translate(524 0)" d="M0 0V150M50 50A50 50 0 1 1 49.9 50Z"/>
+            <path transform="translate(662 0)" d="M3 98H98A48 49 0 1 0 84 135"/>
+            <path transform="translate(802 0)" d="M0 50V150M0 92A42 42 0 0 1 40 50"/>
+            <path transform="translate(874 0)" d="M0 50V150M0 92A42 42 0 0 1 40 50"/>
+            <path transform="translate(940 0)" d="M0 50L42 144M86 50L42 144C32 172 22 186 0 186"/></g></g>
+        </svg>
+        <!-- A speaker. Sound off hides its waves and crosses it out. -->
+        <button class="round sound" type="button" aria-label="Mute sound" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="speaker" d="M5 12.5H10L17 6.5V25.5L10 19.5H5Z"/>
+            <path class="waves" d="M21.5 12Q24 16 21.5 20M25 8.5Q30 16 25 23.5"/>
+            <path class="cross" d="M5 4L27 28"/>
+          </svg>
+        </button>
+      </div>
+      <h1 id="game-title">Candy Keys</h1>
+      <p>Play the song. Win up to ₹500 off.</p>
+      <ul id="songs" class="songs"></ul>
+      <!-- Files stay in this browser on this device. They are never uploaded. -->
+      <label class="own-song">
+        <input id="own-song" type="file" multiple accept="audio/*,video/mp4">
+        <span id="own-text" role="status">Add your own songs</span>
+      </label>
+    </section>
+
+    <!-- Before every song. It stays until it is tapped. -->
+    <section id="tip" class="screen tip-screen" aria-label="Tip">
+      <svg class="tip-art" viewBox="0 0 200 150" aria-hidden="true">
+        <path class="phones" d="M24 96V72A76 62 0 0 1 176 72V96"/>
+        <rect class="cup" x="12" y="84" width="26" height="46" rx="12"/>
+        <rect class="cup" x="162" y="84" width="26" height="46" rx="12"/>
+        <rect class="phone" x="70" y="44" width="60" height="102" rx="12"/>
+        <path class="detail" d="M92 55H108M90 136H110"/>
+        <path class="note" d="M93 107V79L112 74V102"/>
+        <circle class="dot" cx="87.5" cy="107" r="6"/><circle class="dot" cx="106.5" cy="102" r="6"/>
+      </svg>
+      <h2>For the best experience</h2>
+      <p>Play on your phone and use headphones.</p>
+      <button id="tip-go" class="button" type="button">Tap to continue</button>
+    </section>
+
+    <!-- Loading: everything is downloaded and painted here, so the game never waits -->
+    <section class="screen loading-screen" aria-label="Loading">
+      <svg class="load-tree" viewBox="0 0 120 150" aria-hidden="true">
+        <path class="pine" d="M60 12L92 56H78L104 94H86L114 130H6L34 94H16L42 56H28Z"/>
+        <path class="trunk" d="M50 130H70V148H50Z"/>
+        <path class="top" d="M60 0L64 9L74 10L67 17L69 27L60 22L51 27L53 17L46 10L56 9Z"/>
+        <g class="bulbs"><circle cx="52" cy="52" r="6"/><circle cx="74" cy="72" r="6"/><circle cx="42" cy="86" r="6"/><circle cx="68" cy="104" r="6"/><circle cx="30" cy="118" r="6"/><circle cx="92" cy="120" r="6"/></g>
+      </svg>
+      <h2 id="load-title"></h2>
+      <p id="load-credit" class="load-credit"></p>
+      <div class="loading candy"><i id="load-bar"></i></div>
+      <p class="load-line"><span id="load-text" role="status"></span> <b id="load-share" aria-hidden="true"></b></p>
+      <button id="load-retry" class="button" type="button" hidden>Try again</button>
+      <button id="load-cancel" class="chip" type="button">Choose another song</button>
+    </section>
+
+    <!-- Between rounds: the song is about to start again, faster -->
+    <section id="transition" class="screen transition-screen" aria-live="polite">
+      <p id="next-won" class="next-won"></p>
+      <svg class="crown" viewBox="-20 -17 40 30" aria-hidden="true"><path d="M-14 9L-17 -9L-8 -1L0 -14L8 -1L17 -9L14 9Z"/></svg>
+      <h2 id="next-title"></h2>
+      <p id="next-text" class="next-text"></p>
+      <p id="countdown" class="countdown" aria-hidden="true"></p>
+      <div class="loading"><i id="loading-bar"></i></div>
+    </section>
+
+    <!-- Paused: a small menu over the blurred game -->
+    <section class="screen pause-screen" aria-label="Paused">
+      <div class="menu">
+        <h2>Paused</h2>
+        <button id="resume" class="button" type="button">Resume</button>
+        <button class="menu-item sound" type="button" aria-label="Mute sound" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="speaker" d="M5 12.5H10L17 6.5V25.5L10 19.5H5Z"/>
+            <path class="waves" d="M21.5 12Q24 16 21.5 20M25 8.5Q30 16 25 23.5"/>
+            <path class="cross" d="M5 4L27 28"/>
+          </svg>
+          <span class="sound-text">Sound on</span>
+        </button>
+        <button id="leave" class="menu-item" type="button">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16L16 5L28 16M8 13V26H24V13"/></svg>
+          <span>Home</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- After Resume: 3, 2, 1 -->
+    <section class="screen resume-screen" aria-label="Get ready"><b id="resume-count"></b></section>
+
+    <!-- Results: score, coupon, more songs and a button bar -->
+    <section class="screen result-screen" aria-live="polite">
+      <p id="result-song" class="result-song"></p>
+      <div id="stars" class="stars" role="img"><i></i><i></i><i></i></div>
+      <p id="final-score" class="final-score"></p>
+      <p id="best-line" class="best-line"></p>
+      <h2 id="rank"></h2>
+      <p id="next-rank" class="next-rank"></p>
+      <div id="coupon" class="coupon">
+        <b id="coupon-title"></b>
+        <span id="coupon-text"></span>
+      </div>
+      <ul id="more-songs" class="songs"></ul>
+      <div class="buttons">
+        <button id="change" type="button">Songs</button>
+        <button id="replay" class="main" type="button">Play again</button>
+        <button id="next" type="button">Next</button>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
