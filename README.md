@@ -28,21 +28,19 @@
 
 **Play it now: [candykeys.vercel.app](https://candykeys.vercel.app)**
 
-A mobile-first Christmas rhythm game for the browser, made as a brand campaign game for Snowberry. Tap the falling tiles on the beat, help Santa's sleigh across the sky, and unlock bigger discounts the further you get.
+A mobile-first Christmas rhythm game for the browser, made by **Team Galvatron** as a brand campaign game for Snowberry. Tap the falling tiles on the beat, help Santa's sleigh across the sky, and unlock bigger discounts the further you get.
 
-<p align="center">
-  <img src="images/home.jpg" width="31%" alt="Home screen with the list of songs, an elf, a reindeer and a Christmas tree">
-  <img src="images/play.jpg" width="31%" alt="A song being played, with tiles falling to the line of light and a ₹75 discount just unlocked">
-  <img src="images/result.jpg" width="31%" alt="Results screen after finishing all three rounds">
-</p>
-
-Built with plain HTML, CSS and JavaScript. There are no libraries or build steps, and the characters are drawn in code.
+It has 52 songs in three difficulties, and it is built with plain HTML, CSS and JavaScript. There are no libraries or build steps.
 
 ## Play
 
-Go to **[candykeys.vercel.app](https://candykeys.vercel.app)**. There is nothing to download or install.
+The game is deployed on Vercel, so there is nothing to download or install.
 
-The game is made for mobile first, so for the best experience **play it on your phone with headphones on**. It also works in a browser on a computer.
+1. Open **[candykeys.vercel.app](https://candykeys.vercel.app)** on your phone.
+2. Put your headphones on.
+3. Pick a song, tap **Play**, and tap the first tile.
+
+The game is made for mobile first, so a phone with headphones gives the best experience. It also works in a browser on a computer.
 
 ## How to play
 
@@ -81,10 +79,52 @@ The discount codes are for demonstration only. They are made up in the browser a
 
 ## Songs
 
-The game at [candykeys.vercel.app](https://candykeys.vercel.app) has 52 songs: 44 recordings, which belong to their artists, and these eight, which are played by code.
-
 | Song | By | Difficulty |
 |---|---|---|
+| APT. | ROSÉ & Bruno Mars | Hard |
+| The End of the World | Sienna Spiro | Easy |
+| Waka Waka | Shakira | Medium |
+| Attention | Charlie Puth | Medium |
+| Sunflower | Post Malone & Swae Lee | Easy |
+| Godzilla | Eminem ft. Juice WRLD | Hard |
+| Popular | The Weeknd, Madonna & Playboi Carti | Medium |
+| Snowman | Sia | Easy |
+| Bye Bye Bye | *NSYNC | Hard |
+| Sweater Weather | The Neighbourhood | Medium |
+| I Wanna Be Yours | Arctic Monkeys | Easy |
+| Astronaut In The Ocean | Masked Wolf | Hard |
+| The Real Slim Shady | Eminem | Medium |
+| Love Nwantiti | CKay | Easy |
+| Beggin' | Måneskin | Hard |
+| Ride It | Jay Sean | Medium |
+| Kangna Tera Ni | Abeer Arora | Easy |
+| Harleys In Hawaii | Katy Perry | Medium |
+| Six Days | Tokyo Drift | Easy |
+| Come and Get Your Love | Redbone | Medium |
+| Jalebi Baby | Tesher | Medium |
+| Zeher | Praagya Nandiwal | Medium |
+| Ek Raat | Vilen | Easy |
+| Hip-Hop Dubplate | General Levy & Little Lion Sound | Hard |
+| Badtameez Dil | Benny Dayal & Shefali Alvares | Hard |
+| Starboy | The Weeknd ft. Daft Punk | Medium |
+| Señorita | Shawn Mendes & Camila Cabello | Medium |
+| No Lie | Sean Paul ft. Dua Lipa | Hard |
+| Die For You (Remix) | The Weeknd & Ariana Grande | Medium |
+| Sahiba | Aditya Rikhari | Easy |
+| Baarishein | Anuv Jain | Easy |
+| Bekhayali | Arijit Singh | Medium |
+| Reflections | The Neighbourhood | Medium |
+| Wine Pon You | Doja Cat ft. Konshens | Medium |
+| Baarish | Ash King & Shashaa Tirupati | Easy |
+| Zara Zara Behekta Hai | Omkar Singh ft. Aditya Bhardwaj | Easy |
+| Diet Mountain Dew | Lana Del Rey | Medium |
+| double take | dhruv | Easy |
+| Paaro | Aditya Rikhari | Easy |
+| Pal Pal | Afusic | Medium |
+| Rakhlo Tum Chupake | Arpit Bala | Easy |
+| Co2 | Prateek Kuhad | Easy |
+| Lovesong | Adele | Easy |
+| Chidiya | Vilen | Easy |
 | Snowball Stomp | Snowberry original | Medium |
 | Golden Mittens | Snowberry original | Easy |
 | Last Light of December | Snowberry original | Easy |
@@ -112,10 +152,17 @@ Choose **Add your own songs** on the home screen and pick an audio file. The gam
 |---|---|
 | `index.html` | The page, its screens and buttons |
 | `style.css` | How the screens and buttons look |
-| `script.js` | The songs, sound, rules and drawing |
-| `images/` | The screenshots on this page. The game doesn't use them |
+| `script.js` | The songs, tiles, sound, rules and drawing |
+| `songs/` | The 44 song files |
+| `CODE-GUIDE.md` | How the code works, and what to change |
 
-`script.js` is split into 12 numbered sections, listed at the top of the file. The settings come first, so lives, speeds and prizes are easy to change.
+### Run your own copy
+
+You only need this to change the code. Songs load through a small local server, not by double-clicking `index.html`. Open a terminal in this folder, run the command below (on Windows, use `python`), then open http://localhost:8000.
+
+```bash
+python3 -m http.server 8000
+```
 
 ## Team Galvatron
 
